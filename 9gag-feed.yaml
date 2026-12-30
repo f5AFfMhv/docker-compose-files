@@ -1,0 +1,17 @@
+# 9gag-feed is custom vibe coded app for getting 9gag posts.
+# Not published.
+---
+services:
+  9gag-feed:
+    image: localhost/9gag-feed:latest
+    container_name: 9gag-feed
+    environment:
+      - TZ=${time_zone}
+    ports:
+      - "8383:8080"
+    restart: unless-stopped
+
+networks:
+  default:
+    external:
+      name: caddy-network
